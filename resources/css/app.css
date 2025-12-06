@@ -1,0 +1,42 @@
+/* 1. Import Tailwind Utama */
+@import "tailwindcss";
+
+/* 2. Source Files */
+@source "../views/**/*.blade.php";
+@source "../js/**/*.js";
+@source "../js/**/*.vue";
+@source "../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php";
+@source "../../storage/framework/views/*.php";
+
+/* 3. Definisi Varian Dark Mode (PENTING untuk v4 Class Strategy)
+   Ini memberitahu Tailwind untuk mengaktifkan varian 'dark:' 
+   ketika class '.dark' ada di elemen html/body.
+*/
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* 4. Custom Theme */
+@theme {
+    /* -- Warna Mewah -- */
+    --color-primaryGold: #A3885C;  
+    --color-darkBg: #1A1A1A;       
+    --color-neutralDark: #303030;  
+    --color-accentKhaki: #BC9E73;  
+
+    /* -- Font Keluarga -- */
+    --font-heading: "Playfair Display", serif; 
+    --font-body: "Roboto", sans-serif;         
+}
+
+/* 5. Custom Utilities */
+@utility shadow-goldGlow {
+    box-shadow: 0 4px 15px 0 rgba(163, 136, 92, 0.4);
+}
+
+/* 6. Global Styles (DIPERBAIKI)
+   Hapus background-color dan color hardcoded di sini!
+   Biarkan class di Layout Blade (bg-gray-50 dark:bg-darkBg) yang mengaturnya.
+*/
+body {
+    font-family: var(--font-body);
+    /* background-color dan color DIHAPUS agar toggle berfungsi */
+}
